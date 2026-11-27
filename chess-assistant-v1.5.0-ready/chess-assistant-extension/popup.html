@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chess Assistant</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <header><span class="logo">♟</span><div><h1>Chess Assistant</h1><p>Stockfish gốc (native) + online</p></div></header>
+
+  <section class="card">
+    <label for="level">Mức phân tích</label>
+    <select id="level">
+      <option value="6">Dễ · depth 6 (online)</option>
+      <option value="10">Trung bình · depth 10</option>
+      <option value="14">Khó · depth 14 (ưu tiên native)</option>
+      <option value="18">Siêu cao thủ · ~30s Stockfish gốc</option>
+      <option value="22">Thần cờ · ~60s Stockfish gốc</option>
+    </select>
+    <textarea id="fen" spellcheck="false" hidden></textarea>
+    <div class="buttons">
+      <button id="analyze">Phân tích nước tốt nhất</button>
+      <button id="start" class="secondary" hidden>Vị trí ban đầu</button>
+      <button id="paste" class="secondary" hidden>📋 Dán FEN</button>
+    </div>
+  </section>
+
+  <section class="card" hidden>
+    <label class="switch" for="autoAnalyze"><input type="checkbox" id="autoAnalyze"><span>Bật tự động đánh</span></label>
+    <label for="pgn">PGN / chuỗi nước đi</label>
+    <textarea id="pgn" class="pgn-box" spellcheck="false" placeholder="Ví dụ: 1.e4 e5 2.Nf3 Nc6 ..."></textarea>
+    <div class="buttons compact">
+      <button id="readPgn" class="secondary">📄 Đọc PGN</button>
+      <button id="autoScore" class="secondary">🧠 Tự động chấm</button>
+    </div>
+    <label for="pgnFile" class="file-label">Tải file PGN</label>
+    <input id="pgnFile" type="file" accept=".pgn,.txt" />
+    <ul id="pgnResult" class="pgn-result"></ul>
+  </section>
+
+  <section class="card" hidden>
+    <div class="toggles">
+      <label class="switch"><input type="checkbox" id="overlay"><span>Bảng nổi trên trang web</span></label>
+      <label class="switch"><input type="checkbox" id="showBoard"><span>Hiện bàn cờ</span></label>
+      <label class="switch"><input type="checkbox" id="showArrow"><span>Mũi tên gợi ý</span></label>
+      <label class="switch"><input type="checkbox" id="flip"><span>Xoay bàn</span></label>
+    </div>
+    <div id="boardWrap" class="board-wrap">
+      <div id="board" class="board" aria-label="Bàn cờ"></div>
+      <svg id="arrow" class="arrow" viewBox="0 0 8 8" aria-hidden="true"></svg>
+    </div>
+    <div id="editor" class="editor"></div>
+  </section>
+
+  <section class="card result-card">
+    <div class="muted">Nước đi đề xuất</div>
+    <div id="best" class="best">Chưa phân tích</div>
+    <div id="evaluation" class="muted">Dán FEN của thế cờ cần phân tích.</div>
+    <div id="status" role="status" class="status"></div>
+  </section>
+
+  <section class="card">
+    <button id="selftest" class="secondary">Tự kiểm tra extension</button>
+    <ul id="testlog" class="testlog"></ul>
+  </section>
+
+  <p class="foot">Tiện ích chỉ phân tích thế cờ do bạn nhập vào; không đọc hay thao tác trên trang thi đấu trực tuyến. Hãy dùng cho học tập, xem lại ván và giải thế cờ.</p>
+  <footer>Chess Assistant v1.5.0 (Native Stockfish)</footer>
+</main>
+<script src="lib.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

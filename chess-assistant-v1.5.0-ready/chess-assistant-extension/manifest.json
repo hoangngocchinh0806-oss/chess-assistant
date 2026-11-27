@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Assistant",
+  "version": "1.5.0",
+  "description": "Phân tích thế cờ vua offline bằng Stockfish gốc (native-host) + online. Bảng nổi, bàn cờ và mũi tên gợi ý.",
+  "minimum_chrome_version": "110",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Chess Assistant (Stockfish native)",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "clipboardRead",
+    "activeTab",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://stockfish.online/*",
+    "https://lichess.org/*",
+    "https://*.lichess.org/*",
+    "https://api.chess.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "lib.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

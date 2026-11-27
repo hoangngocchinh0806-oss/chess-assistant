@@ -1,0 +1,9 @@
+{
+  "name": "com.chess.stockfish",
+  "description": "Cầu nối Stockfish cho Chess Assistant",
+  "path": "C:\\Users\\hoang\\Downloads\\bot\\chess-assistant-v1.5.0-ready\\native-host\\run-host.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://mjeeekdafdnfkjpfofleemkneclaholk/"
+  ]
+}
